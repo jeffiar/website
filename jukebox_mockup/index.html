@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>jeffjar’s music player</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div class="preview">
+  <label for="scenario">Preview</label>
+  <select id="scenario" disabled>
+    <option value="" disabled hidden>Choose a preview</option>
+    <option value="normal" selected>Normal operation</option>
+    <optgroup label="Playback">
+      <option value="idle">No album</option>
+      <option value="long">Long track title</option>
+      <option value="resume">Resume album</option>
+      <option value="end">End of album</option>
+    </optgroup>
+    <optgroup label="Cards and files">
+      <option value="unknown">Unrecognized album card</option>
+      <option value="noSD">Missing SD card</option>
+      <option value="badSD">Unreadable SD card</option>
+      <option value="noMP3">Missing MP3</option>
+      <option value="badMP3">Corrupt MP3</option>
+    </optgroup>
+    <optgroup label="Bluetooth">
+      <option value="bt">Device list</option>
+      <option value="search">Searching</option>
+      <option value="pair">Pairing</option>
+      <option value="failed">Connection failed</option>
+      <option value="connected">Connected</option>
+      <option value="disconnected">Unexpected disconnect</option>
+    </optgroup>
+    <optgroup label="Battery">
+      <option value="low">Low battery</option>
+      <option value="charging">Charging</option>
+      <option value="full">Fully charged</option>
+    </optgroup>
+  </select>
+</div>
+<main>
+  <aside aria-label="Album card carrier">
+    <div id="carrier"></div>
+    <div class="spindle">
+      <button aria-label="Flip card up" title="Flip up">▲</button>
+      <i></i><i></i>
+      <button aria-label="Flip card down" title="Flip down">▼</button>
+    </div>
+  </aside>
+  <section aria-label="Music player">
+    <div class="lid">
+      <div id="reader" aria-label="Album card reader"><span>INSERT ALBUM CARD</span></div>
+      <canvas width="480" height="320" aria-label="Player display"></canvas>
+      <div class="context" aria-label="Screen controls">
+        <button></button><button></button><button></button><button></button><button></button>
+      </div>
+      <div class="transport" aria-label="Transport">
+        <button id="prev" aria-label="Previous track"><svg viewBox="0 0 40 32"><path d="M7 5h5v22H7zM32 5 13 16l19 11Z"/></svg></button>
+        <button id="rew" aria-label="Rewind"><svg viewBox="0 0 40 32"><path d="M20 5 3 16l17 11ZM37 5 20 16l17 11Z"/></svg></button>
+        <button id="play" aria-label="Play or pause"><svg viewBox="0 0 40 32"><path d="M3 4v24l18-12ZM23 5h5v22h-5zM32 5h5v22h-5z"/></svg></button>
+        <button id="ff" aria-label="Fast forward"><svg viewBox="0 0 40 32"><path d="M3 5v22l17-11ZM20 5v22l17-11Z"/></svg></button>
+        <button id="next" aria-label="Next track"><svg viewBox="0 0 40 32"><path d="M28 5h5v22h-5zM8 5v22l19-11Z"/></svg></button>
+      </div>
+      <div class="counter"><span>TRACK</span><div id="digits" role="img"></div></div>
+      <div class="dial">
+        <div class="ticks"></div>
+        <div id="volume" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" tabindex="0"><i></i></div>
+        <span>− &nbsp; VOLUME &nbsp; +</span>
+      </div>
+    </div>
+    <div class="front">
+      <button id="output" role="switch" aria-label="Bluetooth output"><span>LINE OUT</span><i></i><span>BT</span></button>
+      <button id="power" role="switch" aria-label="Power"><i>I</i><i>O</i></button>
+    </div>
+  </section>
+</main>
+<div id="announce" aria-live="polite"></div>
+<script src="assets.js"></script>
+<script src="screens.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>
